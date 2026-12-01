@@ -43,6 +43,8 @@ and anything else with a PyTorch original.
 10. **Gate against an oracle at least as accurate as the port.** A double-precision port compared to an
     fp32 reference is measuring the reference's rounding error. Export the float64 oracle at capture
     time (`probs_true.f64`, `out_true.f64`) and gate on it; treat the fp32 comparison as informational.
+    The oracle can be generated after the fact from the already-exported fp32 weights (an audit
+    script that recomputes in float64), so recovering from this costs one small run, not a re-capture.
 11. **One implementation per concept.** When a second gate needs the same math, extract it to a header
     and refactor the first gate onto it — then re-run the first gate and confirm identical numbers.
     Two copies that must agree is a future bug.
